@@ -1,0 +1,7 @@
+.venv/
+.lake/
+build/
+__pycache__/
+*.olean
+*.ilean
+*.ir

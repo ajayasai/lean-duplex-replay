@@ -1,0 +1,17 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/tejasvi/native-trust.git",
+   "type": "git",
+   "subDir": "addons/bvs",
+   "scope": "",
+   "rev": "903d989f4b1057ab97c7ed5b7cd7bd78e4c3bc28",
+   "name": "bvs",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "903d989f4b1057ab97c7ed5b7cd7bd78e4c3bc28",
+   "inherited": false,
+   "configFile": "lakefile.toml"}],
+ "name": "duplex",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
+
