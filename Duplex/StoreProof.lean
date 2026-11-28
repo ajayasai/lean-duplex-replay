@@ -61,8 +61,10 @@ theorem span8_refines : Net.dr_span8 = region 8 3 := by
       simp only [Net.dr_span8, pack8, word, cell, Nat.reduceMul, gate8] <;> rfl
     rw [bits, unpack8 _ _ hj]
   · apply Prod.ext
-    · rcases addr8 i0 with h | h | h | h | h | h | h | h <;> subst i0 <;> rfl
-    · rcases addr8 i1 with h | h | h | h | h | h | h | h <;> subst i1 <;> rfl
+    · rcases addr8 i0 with h | h | h | h | h | h | h | h <;> subst i0 <;>
+        simp only [Net.dr_span8, region, word] <;> bv_checked
+    · rcases addr8 i1 with h | h | h | h | h | h | h | h <;> subst i1 <;>
+        simp only [Net.dr_span8, region, word] <;> bv_checked
 
 
 theorem span16_refines : Net.dr_span16 = region 16 4 := by

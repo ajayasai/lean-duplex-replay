@@ -42,15 +42,12 @@ module dr_span8 (
     function [63:0] read_word;
         input [511:0] image;
         input [2:0] address;
+        reg [255:0] half;
+        reg [127:0] pair;
         begin
-            read_word = address == 3'd0 ? image[0 +: 64] :
-                        address == 3'd1 ? image[64 +: 64] :
-                        address == 3'd2 ? image[128 +: 64] :
-                        address == 3'd3 ? image[192 +: 64] :
-                        address == 3'd4 ? image[256 +: 64] :
-                        address == 3'd5 ? image[320 +: 64] :
-                        address == 3'd6 ? image[384 +: 64] :
-                        image[448 +: 64];
+            half = address[2] ? image[511:256] : image[255:0];
+            pair = address[1] ? half[255:128] : half[127:0];
+            read_word = address[0] ? pair[127:64] : pair[63:0];
         end
     endfunction
     assign v0 = read_word(old, i0);

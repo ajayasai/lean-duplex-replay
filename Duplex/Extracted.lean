@@ -122,35 +122,13 @@ def dr_span8
   let w29 : BitVec 1 := BitVec.ofBool ((«we» != 0) && (w28 != 0))
   let w30 : BitVec 64 := if w29 = 1 then «data» else (BitVec.extractLsb' 448 64 «old»)
   let w31 : BitVec 64 := if «rst» = 1 then (0 : BitVec 64) else w30
-  let w32 : BitVec 1 := BitVec.ofBool («i0» == (0 : BitVec 3))
-  let w33 : BitVec 1 := BitVec.ofBool («i0» == (1 : BitVec 3))
-  let w34 : BitVec 1 := BitVec.ofBool («i0» == (2 : BitVec 3))
-  let w35 : BitVec 1 := BitVec.ofBool («i0» == (3 : BitVec 3))
-  let w36 : BitVec 1 := BitVec.ofBool («i0» == (4 : BitVec 3))
-  let w37 : BitVec 1 := BitVec.ofBool («i0» == (5 : BitVec 3))
-  let w38 : BitVec 1 := BitVec.ofBool («i0» == (6 : BitVec 3))
-  let w39 : BitVec 64 := if w38 = 1 then (BitVec.extractLsb' 384 64 «old») else (BitVec.extractLsb' 448 64 «old»)
-  let w40 : BitVec 64 := if w37 = 1 then (BitVec.extractLsb' 320 64 «old») else w39
-  let w41 : BitVec 64 := if w36 = 1 then (BitVec.extractLsb' 256 64 «old») else w40
-  let w42 : BitVec 64 := if w35 = 1 then (BitVec.extractLsb' 192 64 «old») else w41
-  let w43 : BitVec 64 := if w34 = 1 then (BitVec.extractLsb' 128 64 «old») else w42
-  let w44 : BitVec 64 := if w33 = 1 then (BitVec.extractLsb' 64 64 «old») else w43
-  let w45 : BitVec 64 := if w32 = 1 then (BitVec.extractLsb' 0 64 «old») else w44
-  let w46 : BitVec 1 := BitVec.ofBool («i1» == (0 : BitVec 3))
-  let w47 : BitVec 1 := BitVec.ofBool («i1» == (1 : BitVec 3))
-  let w48 : BitVec 1 := BitVec.ofBool («i1» == (2 : BitVec 3))
-  let w49 : BitVec 1 := BitVec.ofBool («i1» == (3 : BitVec 3))
-  let w50 : BitVec 1 := BitVec.ofBool («i1» == (4 : BitVec 3))
-  let w51 : BitVec 1 := BitVec.ofBool («i1» == (5 : BitVec 3))
-  let w52 : BitVec 1 := BitVec.ofBool («i1» == (6 : BitVec 3))
-  let w53 : BitVec 64 := if w52 = 1 then (BitVec.extractLsb' 384 64 «old») else (BitVec.extractLsb' 448 64 «old»)
-  let w54 : BitVec 64 := if w51 = 1 then (BitVec.extractLsb' 320 64 «old») else w53
-  let w55 : BitVec 64 := if w50 = 1 then (BitVec.extractLsb' 256 64 «old») else w54
-  let w56 : BitVec 64 := if w49 = 1 then (BitVec.extractLsb' 192 64 «old») else w55
-  let w57 : BitVec 64 := if w48 = 1 then (BitVec.extractLsb' 128 64 «old») else w56
-  let w58 : BitVec 64 := if w47 = 1 then (BitVec.extractLsb' 64 64 «old») else w57
-  let w59 : BitVec 64 := if w46 = 1 then (BitVec.extractLsb' 0 64 «old») else w58
-  ((w31 ++ w27 ++ w23 ++ w19 ++ w15 ++ w11 ++ w7 ++ w3), w45, w59)
+  let w32 : BitVec 256 := if (BitVec.extractLsb' 2 1 «i0») = 1 then (BitVec.extractLsb' 256 256 «old») else (BitVec.extractLsb' 0 256 «old»)
+  let w33 : BitVec 128 := if (BitVec.extractLsb' 1 1 «i0») = 1 then (BitVec.extractLsb' 128 128 w32) else (BitVec.extractLsb' 0 128 w32)
+  let w34 : BitVec 64 := if (BitVec.extractLsb' 0 1 «i0») = 1 then (BitVec.extractLsb' 64 64 w33) else (BitVec.extractLsb' 0 64 w33)
+  let w35 : BitVec 256 := if (BitVec.extractLsb' 2 1 «i1») = 1 then (BitVec.extractLsb' 256 256 «old») else (BitVec.extractLsb' 0 256 «old»)
+  let w36 : BitVec 128 := if (BitVec.extractLsb' 1 1 «i1») = 1 then (BitVec.extractLsb' 128 128 w35) else (BitVec.extractLsb' 0 128 w35)
+  let w37 : BitVec 64 := if (BitVec.extractLsb' 0 1 «i1») = 1 then (BitVec.extractLsb' 64 64 w36) else (BitVec.extractLsb' 0 64 w36)
+  ((w31 ++ w27 ++ w23 ++ w19 ++ w15 ++ w11 ++ w7 ++ w3), w34, w37)
 
 def link_dr_span16
     (dr_span8 : BitVec 512 → BitVec 64 → BitVec 1 → BitVec 1 → BitVec 3 → BitVec 3 → BitVec 3 → BitVec 512 × BitVec 64 × BitVec 64)
