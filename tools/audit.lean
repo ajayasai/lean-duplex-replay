@@ -7,7 +7,7 @@ open Lean Elab Command
 run_cmd do
   let env ← getEnv
   for project in [`Photon, `Duplex] do
-    let mut count := 0
+    let mut count : Nat := 0
     for (name, info) in env.constants.toList do
       unless project.isPrefixOf name && info.isTheorem do continue
       count := count + 1
