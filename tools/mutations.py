@@ -46,7 +46,7 @@ example : good.next.p0 ≠ badPos := by decide
 """),
     Fault("Read the adjacent word in the two-word tail", "store.v",
           "read_word = address == 1'd0 ? image[0 +: 64]", "read_word = address == 1'd1 ? image[0 +: 64]",
-          "StoreRouting", "StoreProof", "span2_refines", """
+          "StoreRouting", "TailRead", "tail_reads", """
 def image : BitVec 128 := 29#64 ++ 11#64
 def good := (Store.region 2 1 image 0 0 0 0 0 1).2.1
 def bad := (Net.dr_span2 image 0 0 0 0 0 1).2.1

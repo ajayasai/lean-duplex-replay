@@ -1,5 +1,6 @@
 import Duplex.StoreRouting
 import Duplex.Extracted
+import Duplex.TailRead
 import Photon.Checked
 
 namespace Duplex.Store
@@ -9,7 +10,7 @@ set_option maxRecDepth 32768
 set_option exponentiation.threshold 9000
 
 private theorem cases2 (j : Nat) (hj : j < 2) : j = 0 ∨ j = 1 := by omega
-private theorem addr2 (b : BitVec 1) : b = 0 ∨ b = 1 := by decide +revert
+
 
 private def pack2 (f : Nat → Word) := f 1 ++ f 0
 
@@ -32,9 +33,7 @@ theorem span2_refines : Net.dr_span2 = region 2 1 := by
         pack2 (fun k => cell (word old k) data rst we idx.toNat k) := by
       simp only [Net.dr_span2, pack2, word, cell, Nat.reduceMul, gate2hi, inverted_address]
     rw [bits, unpack2 _ _ hj]
-  · apply Prod.ext
-    · rcases addr2 i0 with h | h <;> subst i0 <;> rfl
-    · rcases addr2 i1 with h | h <;> subst i1 <;> rfl
+  · exact tail_reads old data rst we idx i0 i1
 
 private theorem cases8 (j : Nat) (hj : j < 8) : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4 ∨ j = 5 ∨ j = 6 ∨ j = 7 := by omega
 private theorem addr8 (b : BitVec 3) : b = 0 ∨ b = 1 ∨ b = 2 ∨ b = 3 ∨ b = 4 ∨ b = 5 ∨ b = 6 ∨ b = 7 := by decide +revert
